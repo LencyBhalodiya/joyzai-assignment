@@ -1,0 +1,21 @@
+<ul>
+    @for (node of treeData; track node.key) {
+    <li>
+        {{ node.key }}
+        <ng-container *ngTemplateOutlet="nestedList; context: { nodes: node.children }"></ng-container>
+    </li>
+    }
+</ul>
+
+<ng-template #nestedList let-nodes="nodes">
+    @if (nodes.length > 0) {
+    <ul>
+        @for (node of nodes; track node.key) {
+        <li>
+            {{ node.key }}
+            <ng-container *ngTemplateOutlet="nestedList; context: { nodes: node.children }"></ng-container>
+        </li>
+        }
+    </ul>
+    }
+</ng-template>

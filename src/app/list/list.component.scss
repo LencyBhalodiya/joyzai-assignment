@@ -1,0 +1,9 @@
+ul li {
+    list-style-type: none;
+
+    ::before {
+        content: "-";
+        position: absolute;
+        margin-left: -20px;
+    }
+}
